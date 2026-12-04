@@ -1,10 +1,10 @@
 # Credit Risk Analysis — Machine Learning Classification in R
 
-Predictive modelling project for credit default classification. The analysis applies a rigorous statistical and ML pipeline to a real-world credit dataset, comparing several classification algorithms and interpreting their results.
+Predictive modelling project for credit score classification into three classes (Poor, Standard, Good). The analysis applies a rigorous statistical and ML pipeline to a real-world credit dataset, comparing several classification algorithms and interpreting their results.
 
 ## Objective
 
-> Predict whether a credit applicant will default, and identify which variables are most predictive of credit risk.
+> Classify each client's credit score as Poor, Standard or Good, and identify which variables are most predictive of credit risk.
 
 ## Dataset
 
@@ -27,15 +27,15 @@ Predictive modelling project for credit default classification. The analysis app
 
 | Model | Library |
 |-------|---------|
-| Logistic Regression | base R |
+| Multinomial Logistic Regression | `nnet` (via `caret`) |
 | Decision Tree | `rpart` |
 | Random Forest | `randomForest` |
-| Support Vector Machine | `e1071` |
+| Support Vector Machine (polynomial kernel) | `caret` |
 | Neural Network | `nnet` |
 
-4. **Evaluation:** Accuracy, Precision, Recall, F1, AUC-ROC, confusion matrices
+4. **Evaluation:** Accuracy, Precision, Recall, F1, multiclass AUC-ROC, confusion matrices
 
-5. **Interpretability:** Variable importance plots with `vip`
+5. **Feature selection:** recursive feature elimination (RFE), keeping the 15 most informative predictors; classes balanced by downsampling
 
 ## Tech Stack
 
